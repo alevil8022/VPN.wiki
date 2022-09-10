@@ -11,8 +11,8 @@
 5.- con el usuario root crear un directorio llamado wireguard
 
 6.- Crear el archivo docker-compose.yaml
-`
-version: '3.7'
+
+`version: '3.7'
 
 services:
   wireguard:
@@ -38,11 +38,18 @@ services:
       - 51820:51820/udp
     sysctls:
       - net.ipv4.conf.all.src_valid_mark=1
-    restart: unless-stopped
-`
+    restart: unless-stopped`
+
 
 7.- Crear la regla de Firewall 
 
-** Nombre de la regla: ** vpn51820
-** Priority: ** 1000
-** 
+**Nombre de la regla:** vpn51820
+**Priority:** 1000
+**Targets:** All Instance in the Network
+**Souce Filter:** IPv4 ranges
+**Source IPv4 ranges:** 0.0.0.0/0
+**Second source filter:** None
+**Specified protocols and ports**
+> TCP 51820
+> UDP 51820
+
