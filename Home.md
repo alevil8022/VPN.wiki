@@ -12,7 +12,7 @@
 
 6.- Crear el archivo docker-compose.yaml
 
-`version: '3.7'
+version: '3.7'
 
 services:
   wireguard:
@@ -38,7 +38,7 @@ services:
       - 51820:51820/udp
     sysctls:
       - net.ipv4.conf.all.src_valid_mark=1
-    restart: unless-stopped`
+    restart: unless-stopped
 
 
 7.- Crear la regla de Firewall 
